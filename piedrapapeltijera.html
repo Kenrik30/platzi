@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Piedra Papel o Tijera</title>
+        <script>
+            //Obteniendo la opción de la pc de forma aleatoria
+            // 1 es piedra, 2 es papel, 3 es tijera
+            function aleatorio (min , max) {
+                return Math.floor(Math.random() * (max - min +1) + min) 
+            }
+            //funcion para mostrar la eleccion del jugador
+            function eleccion(jugada) {
+                let resultado = ""
+                        if (jugada == 1) {
+                        resultado = " piedra"
+                    } else if (jugada == 2) {
+                        resultado = " papel"
+                    } else if (jugada == 3) {
+                    resultado = " tijera"
+                    } else {
+                        resultado = "MAL ELEGIDO"
+                    }
+                    return resultado
+                
+            }
+            let jugador = 0
+            let pc = aleatorio (1 ,3) 
+            jugador = prompt("Elige: 1 para piedra, 2 para papel, 3 para tijera")
+           
+            
+            alert ("Jugador elige: " + eleccion (jugador))
+            alert ("PC elige: " + eleccion (pc))
+          
+            //Logica para jugar y mostrar resultados de la partida
+            if (pc == jugador) {
+                alert("Empate")
+            } else if (jugador == 1 && pc == 3) {
+                alert("Ganaste")
+            } else if (jugador == 2 && pc == 1) {
+                alert("Ganaste")
+            } else if (jugador == 3 && pc == 2) {
+                alert("Ganaste")
+            } else {
+                alert("PERDISTE")
+            }
+        </script>
+    </head>
+
+    <body>
+        <h1>Piedra Papel o Tijera</h1>
+    </body>
+
+
+</html>
